@@ -441,6 +441,9 @@ def _copy_and_overwrite(from_path, to_path, should_include_fn):
     def ignore(dir_path, items):
         return [f for f in items if not should_include_fn(dir_path, f)]
 
+    # If you get nonsensical "[Errno 13] Permission denied" from here on WSL,
+    # then you're hitting this bug: https://github.com/python/cpython/issues/82814
+    # Run from cmd.exe or add the monkey patch to this file.
     shutil.copytree(from_path, to_path, ignore=ignore)
     _remove_empty_directories(to_path)
 
