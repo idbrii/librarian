@@ -448,6 +448,19 @@ def _copy_and_overwrite(from_path, to_path, should_include_fn):
     _remove_empty_directories(to_path)
 
 
+# HACK: have to monkey patch to work with WSL as workaround for https://github.com/python/cpython/issues/82814
+import errno
+orig_copyxattr = shutil._copyxattr
+def patched_copyxattr(src, dst, *, follow_symlinks=True):
+    try:
+        orig_copyxattr(src, dst, follow_symlinks=follow_symlinks)
+    except OSError as ex:
+        if ex.errno != errno.EACCES:
+            raise
+shutil._copyxattr = patched_copyxattr
+## /HACK
+
+
 def _remove_empty_directories(root):
     for dirpath, dirs, files in os.walk(root, topdown=False):
         for directory in dirs:
