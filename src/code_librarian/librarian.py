@@ -761,15 +761,15 @@ def _get_project_dir(project):
 
     _get_project_dir() -> str
     """
-    working_dir = os.getcwd()
-    if working_dir.find(project) < 0:
+    working_dir = Path(os.getcwd())
+    if project not in working_dir.stem:
         print(
             "Current path ({}) doesn't contain name of project '{}'.".format(
-                working_dir, project
+                working_dir.as_posix(), project
             )
         )
         try:
-            answer = input("Are you in the right place? ").lower()
+            answer = input("Are you in the root of project '{}'? ".format(project)).lower()
         except EOFError:
             answer = None
         if not answer:
