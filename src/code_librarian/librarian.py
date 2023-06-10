@@ -248,7 +248,7 @@ def _apply_config(args, config):
         len(args.path) > 0
         or len(args.include_pattern) > 0
         or len(args.exclude_pattern) > 0
-        or len(args.copy_license) > 0
+        # or args.copy_license
         or len(args.root_marker) > 0
     )
     if has_data:
